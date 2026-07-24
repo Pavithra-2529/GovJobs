@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GovJobs India — Government Job Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-emblem">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="#F5A623" stroke-width="2"/>
+            <path d="M20 8 L20 32 M8 20 L32 20 M11 11 L29 29 M29 11 L11 29" stroke="#F5A623" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="20" cy="20" r="5" fill="#F5A623"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">GovJobs India</span>
+          <span class="logo-sub">Government Job Portal · Verified Listings Only</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Official Sources Only
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Find Government Jobs.<br><span class="accent">Zero Scams. 100% Verified.</span></h1>
+      <p class="hero-subtitle">All listings sourced directly from UPSC, SSC, TNPSC, RRB, and other official government portals.</p>
+
+      <!-- SEARCH BAR -->
+      <div class="search-container">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder='Try "10th pass jobs" or "bank jobs 2026" or "CSE"…' autocomplete="off"/>
+          <button id="clearBtn" class="clear-btn" title="Clear">&#x2715;</button>
+        </div>
+        <button id="searchBtn" class="search-btn">Search Jobs</button>
+      </div>
+
+      <!-- QUICK TAGS -->
+      <div class="quick-tags">
+        <span class="tag-label">Quick Search:</span>
+        <button class="qtag" data-q="10th pass">10th Pass</button>
+        <button class="qtag" data-q="12th pass">12th Pass</button>
+        <button class="qtag" data-q="degree">Degree</button>
+        <button class="qtag" data-q="bank">Bank Jobs</button>
+        <button class="qtag" data-q="railway">Railways</button>
+        <button class="qtag" data-q="CSE">CSE Students</button>
+        <button class="qtag" data-q="TNPSC">TNPSC</button>
+        <button class="qtag" data-q="UPSC">UPSC</button>
+      </div>
+    </div>
+
+    <!-- STATS STRIP -->
+    <div class="stats-strip">
+      <div class="stat"><span id="totalJobs">15</span><label>Active Listings</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span id="totalVacancies">—</span><label>Total Vacancies</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>100%</span><label>Verified Sources</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>0</span><label>Third-Party Links</label></div>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filters-bar">
+    <div class="filters-inner">
+      <span class="filter-label">Filter by:</span>
+      <div class="filter-group">
+        <select id="qualFilter">
+          <option value="">All Qualifications</option>
+          <option value="10th">10th Pass</option>
+          <option value="12th">12th Pass</option>
+          <option value="Degree">Degree / Graduate</option>
+        </select>
+        <select id="sectorFilter">
+          <option value="">All Sectors</option>
+          <option value="Banking">Banking</option>
+          <option value="Railways">Railways</option>
+          <option value="Central Government">Central Govt</option>
+          <option value="State Government">State Govt</option>
+          <option value="Defence">Defence</option>
+        </select>
+      </div>
+      <div class="results-info">
+        <span id="resultsCount">Showing all 15 jobs</span>
+        <button id="resetBtn" class="reset-btn">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOB LISTINGS -->
+  <main class="listings-section">
+    <div id="jobGrid" class="job-grid"></div>
+    <div id="noResults" class="no-results hidden">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="#F5A623" stroke-width="2" opacity="0.4"/><path d="M22 32h20M32 22v20" stroke="#F5A623" stroke-width="2" stroke-linecap="round" opacity="0.4"/></svg>
+      <h3>No matching jobs found</h3>
+      <p>Try a different keyword or clear filters.</p>
+      <button onclick="document.getElementById('resetBtn').click()">Reset &amp; Show All</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-trust">
+        <svg viewBox="0 0 20 20" fill="#F5A623"><path d="M10 1L2 4v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V4L10 1z"/></svg>
+        <span>All application links redirect only to official <strong>.gov.in</strong>, <strong>.nic.in</strong>, or verified government domains.</span>
+      </div>
+      <div class="footer-note">
+        Data sourced from: UPSC · SSC · TNPSC · RRB · IBPS · SBI · Indian Railways
+      </div>
+      <div class="footer-copy">© 2026 SarkariSeva · Built for job seekers. No ads. No scams.</div>
+    </div>
+  </footer>
+
+  <!-- APPLY MODAL -->
+  <div id="applyModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>You're leaving to an Official Site</h3>
+      <p id="modalMsg">You will be redirected to the official government portal to complete your application.</p>
+      <div class="modal-url" id="modalUrl"></div>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn-cancel">Cancel</button>
+        <button id="modalConfirm" class="btn-confirm">Proceed to Official Site →</button>
+      </div>
+      <p class="modal-note">✓ This link has been verified as an official government domain.</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
